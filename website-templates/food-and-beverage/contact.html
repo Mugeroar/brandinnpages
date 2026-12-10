@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — BrandInn</title>
+  <meta name="description" content="Get in touch with BrandInn. Find our location, hours, and contact information.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- BASE CSS (Consistent across all pages) --- */
+    :root {
+      --color-primary: #b4472d; --color-primary-dark: #8f351f; --color-bg: #fbf7f1; --color-bg-alt: #f3ece2;
+      --color-text: #1c1a17; --color-muted: #6b645c; --color-line: #e3d8c9; --color-white: #ffffff;
+      --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter', -apple-system, sans-serif;
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem;
+      --radius: 10px; --radius-lg: 16px; --shadow-sm: 0 2px 8px rgba(28, 26, 23, 0.04); --shadow: 0 8px 24px rgba(28, 26, 23, 0.08); --shadow-lg: 0 16px 40px rgba(28, 26, 23, 0.12); --container: 1160px; --nav-h: 72px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 var(--space-3); font-weight: 700; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .muted { color: var(--color-muted); }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--space-5); }
+    
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; border: 2px solid transparent; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: var(--color-primary); color: var(--color-white); box-shadow: 0 4px 14px rgba(180, 71, 45, 0.25); }
+    .btn-primary:hover { background: var(--color-primary-dark); transform: translateY(-2px); }
+    
+    /* Navbar & Footer */
+    .navbar { position: sticky; top: 0; z-index: 50; background: rgba(251, 247, 241, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(227, 216, 201, 0.5); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); gap: var(--space-4); }
+    .brand { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; }
+    .nav-links { display: none; gap: var(--space-6); }
+    .nav-links a { font-size: 0.95rem; font-weight: 500; opacity: 0.7; transition: opacity 0.2s; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; }
+    .nav-cta { display: none; }
+    .hamburger { background: none; border: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; z-index: 60; }
+    .hamburger span { width: 24px; height: 2px; background: var(--color-text); transition: transform .3s ease, opacity .3s ease; }
+    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; right: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-line); padding: var(--space-5) var(--space-5) var(--space-6); gap: var(--space-4); box-shadow: var(--shadow-lg); }
+    @media (min-width: 900px) { .nav-links { display: flex; } .nav-cta { display: inline-flex; } .hamburger { display: none; } }
+    
+    .footer { background: #151412; color: #efe7dc; padding: var(--space-8) 0 var(--space-5); margin-top: var(--space-8); }
+    .footer-inner { display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-8); } }
+    .footer .brand { color: #fff; margin-bottom: var(--space-2); display: inline-block; }
+    .footer h4 { font-family: var(--font-body); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-4); color: #fff; opacity: 0.9; }
+    .footer a { display: block; margin-bottom: var(--space-3); opacity: 0.7; transition: opacity 0.2s; font-size: 0.95rem; }
+    .footer a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-bottom { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); font-size: 0.85rem; opacity: 0.6; }
+
+    /* --- CONTACT PAGE SPECIFIC --- */
+    .page-header { padding: var(--space-8) 0 var(--space-6); text-align: center; }
+    .page-header p { font-size: 1.15rem; color: var(--color-muted); max-width: 600px; margin: 0 auto; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); margin-bottom: var(--space-8); }
+    @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); } }
+
+    /* Info Cards */
+    .info-cards { display: flex; flex-direction: column; gap: var(--space-4); }
+    .info-card { background: var(--color-white); padding: var(--space-5); border-radius: var(--radius-lg); border: 1px solid var(--color-line); box-shadow: var(--shadow-sm); display: flex; gap: var(--space-4); align-items: flex-start; }
+    .info-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--color-bg-alt); color: var(--color-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-icon svg { width: 20px; height: 20px; }
+    .info-content h3 { margin: 0 0 var(--space-1) 0; font-family: var(--font-body); font-size: 1.1rem; }
+    .info-content p { margin: 0; color: var(--color-muted); font-size: 0.95rem; line-height: 1.5; }
+    .info-content a { color: var(--color-primary); font-weight: 500; }
+
+    /* Form */
+    .contact-form-wrap { background: var(--color-white); padding: var(--space-6); border-radius: var(--radius-lg); border: 1px solid var(--color-line); box-shadow: var(--shadow-sm); }
+    .contact-form-wrap h2 { margin-bottom: var(--space-2); }
+    .contact-form-wrap > p { color: var(--color-muted); margin-bottom: var(--space-5); }
+    
+    .form-group { margin-bottom: var(--space-4); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    
+    label { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: var(--space-2); color: var(--color-text); }
+    input, textarea { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--color-line); border-radius: var(--radius); font-family: var(--font-body); font-size: 1rem; background: var(--color-bg); transition: all 0.2s; }
+    input:focus, textarea:focus { outline: none; border-color: var(--color-primary); background: var(--color-white); box-shadow: 0 0 0 3px rgba(180, 71, 45, 0.1); }
+    textarea { resize: vertical; min-height: 120px; }
+
+    /* Map Embed */
+    .map-container { width: 100%; height: 400px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-line); margin-top: var(--space-8); box-shadow: var(--shadow-sm); }
+    .map-container iframe { width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/website-templates/food-and-beverage/index.html" class="brand">BrandInn</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="/website-templates/food-and-beverage/menu.html">Menu</a>
+        <a href="/website-templates/food-and-beverage/reservations.html">Reservations</a>
+        <a href="/website-templates/food-and-beverage/about.html">About</a>
+        <a href="/website-templates/food-and-beverage/gallery.html">Gallery</a>
+        <a href="/website-templates/food-and-beverage/contact.html" class="active">Contact</a>
+      </nav>
+      <a href="/website-templates/food-and-beverage/reservations.html" class="btn btn-primary nav-cta">Reserve</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Get in Touch</h1>
+      <p>Whether you have a question about our menu, need to arrange a private event, or just want to say hello, we'd love to hear from you.</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="container">
+    
+    <div class="contact-grid">
+      
+      <!-- Left: Contact Info -->
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          </div>
+          <div class="info-content">
+            <h3>Visit Us</h3>
+            <p>12 Sample Street, City Center<br>Nairobi, Kenya</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+          </div>
+          <div class="info-content">
+            <h3>Call or Text</h3>
+            <p>General: <a href="tel:+10000000000">+1 (000) 000-0000</a><br>Events: <a href="tel:+10000000001">+1 (000) 000-0001</a></p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          </div>
+          <div class="info-content">
+            <h3>Email Us</h3>
+            <p><a href="mailto:hello@brandinn.example">hello@brandinn.example</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="contact-form-wrap">
+        <h2>Send a Message</h2>
+        <p>We usually respond within 24 hours.</p>
+        
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" required placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" required placeholder="Doe">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="jane@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" required placeholder="How can we help you?"></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Google Map Embed -->
+    <div class="map-container">
+      <!-- Using a generic Google Maps embed for Nairobi as a placeholder -->
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.277432579728!2d36.8106571!3d-1.2920659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d3a6a5b3df%3A0x6b2c2b6c2b6c2b6c!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2ske!4v1620000000000!5m2!1sen!2ske" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="/website-templates/food-and-beverage/index.html" class="brand">BrandInn</a>
+          <p class="muted small" style="margin-top: var(--space-3); max-width: 250px;">Seasonal plates, warm rooms, no fuss. Join us for lunch or dinner.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="/website-templates/food-and-beverage/menu.html">Menu</a>
+          <a href="/website-templates/food-and-beverage/reservations.html">Reservations</a>
+          <a href="/website-templates/food-and-beverage/about.html">About Us</a>
+          <a href="/website-templates/food-and-beverage/contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="tel:+10000000000">+1 (000) 000-0000</a>
+          <a href="mailto:hello@brandinn.example">hello@brandinn.example</a>
+        </div>
+        <div>
+          <h4>Admin</h4>
+          <a href="/website-templates/food-and-beverage/admin.html">Staff Login</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> BrandInn. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    // Mock Form Submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button');
+      const originalText = btn.textContent;
+      
+      btn.textContent = 'Message Sent!';
+      btn.style.background = '#0f9d58'; // Green success color
+      
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        this.reset();
+      }, 3000);
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
