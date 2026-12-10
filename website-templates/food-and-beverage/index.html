@@ -9,14 +9,14 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- ==================================================
        INLINE CSS (Self-contained for GitHub Pages)
        ================================================== -->
   <style>
     :root {
-      /* LOCALIZE: Brand colors */
+      /* Brand Colors */
       --color-primary: #b4472d;
       --color-primary-dark: #8f351f;
       --color-bg: #fbf7f1;
@@ -26,16 +26,22 @@
       --color-line: #e3d8c9;
       --color-white: #ffffff;
 
+      /* Typography */
       --font-display: 'Fraunces', Georgia, serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
+      /* Spacing */
       --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
       --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem;
 
-      --radius: 10px; --radius-lg: 16px;
-      --shadow: 0 6px 24px rgba(28, 26, 23, 0.08);
-      --shadow-lg: 0 12px 40px rgba(28, 26, 23, 0.14);
-      --container: 1160px; --nav-h: 64px;
+      /* UI Elements */
+      --radius: 10px; 
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(28, 26, 23, 0.04);
+      --shadow: 0 8px 24px rgba(28, 26, 23, 0.08);
+      --shadow-lg: 0 16px 40px rgba(28, 26, 23, 0.12);
+      --container: 1160px; 
+      --nav-h: 72px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -43,103 +49,130 @@
     body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
-    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 var(--space-3); }
-    h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
-    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
-    h3 { font-size: 1.2rem; }
+    
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 var(--space-3); font-weight: 700; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    h3 { font-size: 1.25rem; }
     p { margin: 0 0 var(--space-4); }
+    
     .muted { color: var(--color-muted); }
     .small { font-size: 0.875rem; }
     .center { text-align: center; }
     .mt-6 { margin-top: var(--space-6); }
 
-    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--space-4); }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--space-5); }
 
     /* Buttons */
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease; }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary { background: var(--color-primary); color: var(--color-white); }
-    .btn-primary:hover { background: var(--color-primary-dark); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; border: 2px solid transparent; cursor: pointer; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--color-primary); color: var(--color-white); box-shadow: 0 4px 14px rgba(180, 71, 45, 0.25); }
+    .btn-primary:hover { background: var(--color-primary-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(180, 71, 45, 0.35); }
     .btn-ghost { background: transparent; border-color: currentColor; color: var(--color-text); }
     .btn-ghost:hover { background: var(--color-text); color: var(--color-bg); }
 
     /* Navbar */
-    .navbar { position: sticky; top: 0; z-index: 50; background: rgba(251, 247, 241, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-line); }
+    .navbar { position: sticky; top: 0; z-index: 50; background: rgba(251, 247, 241, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(227, 216, 201, 0.5); transition: all 0.3s ease; }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); gap: var(--space-4); }
-    .brand { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
-    .nav-links { display: none; gap: var(--space-5); }
-    .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--color-text); opacity: 0.8; }
+    .brand { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; }
+    .nav-links { display: none; gap: var(--space-6); }
+    .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--color-text); opacity: 0.7; position: relative; transition: opacity 0.2s; }
     .nav-links a:hover, .nav-links a.active { opacity: 1; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--color-primary); transform: scaleX(0); transition: transform 0.2s; transform-origin: left; }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    
     .nav-cta { display: none; }
-    .hamburger { background: none; border: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; }
-    .hamburger span { width: 22px; height: 2px; background: var(--color-text); transition: transform .2s ease, opacity .2s ease; }
+    .hamburger { background: none; border: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; z-index: 60; }
+    .hamburger span { width: 24px; height: 2px; background: var(--color-text); transition: transform .3s ease, opacity .3s ease; }
+    
     .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; right: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-line); padding: var(--space-4) var(--space-5) var(--space-5); gap: var(--space-3); }
-    @media (min-width: 768px) { .nav-links { display: flex; } .nav-cta { display: inline-flex; } .hamburger { display: none; } }
+    
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; right: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-line); padding: var(--space-5) var(--space-5) var(--space-6); gap: var(--space-4); box-shadow: var(--shadow-lg); }
+    
+    @media (min-width: 900px) { 
+      .nav-links { display: flex; } 
+      .nav-cta { display: inline-flex; } 
+      .hamburger { display: none; } 
+    }
 
-    /* Hero */
-    .hero { position: relative; min-height: 78vh; display: flex; align-items: center; color: var(--color-white); overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.02); }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.65)); }
-    .hero-content { position: relative; padding: var(--space-8) var(--space-4); max-width: 640px; margin: 0 auto; text-align: center; }
-    @media (min-width: 768px) { .hero-content { margin: 0; text-align: left; padding-left: 0; } }
-    .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; font-weight: 600; margin-bottom: var(--space-4); opacity: 0.9; }
-    .hero h1 { margin-bottom: var(--space-4); }
-    .hero-sub { font-size: 1.1rem; opacity: 0.92; max-width: 48ch; margin: 0 auto var(--space-5); }
-    @media (min-width: 768px) { .hero-sub { margin-left: 0; } }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; margin-bottom: var(--space-5); }
-    @media (min-width: 768px) { .hero-ctas { justify-content: flex-start; } }
-    .hero .btn-ghost { color: var(--color-white); border-color: rgba(255,255,255,0.7); }
-    .hero .btn-ghost:hover { background: var(--color-white); color: var(--color-text); }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; list-style: none; padding: 0; margin: 0; font-size: 0.9rem; opacity: 0.9; }
-    @media (min-width: 768px) { .hero-meta { justify-content: flex-start; } }
-    .hero-meta a { text-decoration: underline; text-underline-offset: 3px; }
+    /* Hero Section (Fixed Alignment) */
+    .hero { position: relative; min-height: 85vh; display: flex; align-items: center; color: var(--color-white); overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.05); animation: slowZoom 20s infinite alternate; }
+    @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%); }
+    
+    .hero-content { position: relative; z-index: 10; max-width: 680px; padding: var(--space-8) 0; margin: 0 auto; text-align: center; }
+    @media (min-width: 900px) { 
+      .hero-content { margin: 0; text-align: left; padding: var(--space-8) 0; } 
+    }
+    
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--space-4); color: #f3ece2; }
+    .hero h1 { margin-bottom: var(--space-5); text-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .hero-sub { font-size: 1.15rem; opacity: 0.95; max-width: 50ch; margin: 0 auto var(--space-6); line-height: 1.7; }
+    @media (min-width: 900px) { .hero-sub { margin-left: 0; } }
+    
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; margin-bottom: var(--space-6); }
+    @media (min-width: 900px) { .hero-ctas { justify-content: flex-start; } }
+    .hero .btn-ghost { color: var(--color-white); border-color: rgba(255,255,255,0.4); backdrop-filter: blur(4px); }
+    .hero .btn-ghost:hover { background: var(--color-white); color: var(--color-text); border-color: var(--color-white); }
+    
+    .hero-meta { display: flex; flex-wrap: wrap; gap: var(--space-5); justify-content: center; list-style: none; padding: 0; margin: 0; font-size: 0.95rem; font-weight: 500; opacity: 0.9; }
+    @media (min-width: 900px) { .hero-meta { justify-content: flex-start; } }
+    .hero-meta a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,0.5); transition: text-decoration-color 0.2s; }
+    .hero-meta a:hover { text-decoration-color: var(--color-white); }
 
     /* Sections */
     .section { padding: var(--space-8) 0; }
     .section-alt { background: var(--color-bg-alt); }
-    .section-head { text-align: center; max-width: 640px; margin: 0 auto var(--space-6); }
-    .section-head p { color: var(--color-muted); margin: 0; }
+    .section-head { text-align: center; max-width: 600px; margin: 0 auto var(--space-7); }
+    .section-head h2 { margin-bottom: var(--space-3); }
+    .section-head p { color: var(--color-muted); font-size: 1.1rem; margin: 0; }
 
+    /* Grids & Cards */
     .grid-3 { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
-    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); } }
 
-    .card { background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow); }
+    .card { background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
     .card h3 { margin-bottom: var(--space-2); }
-    .card p { margin: 0; color: var(--color-muted); }
+    .card p { margin: 0; color: var(--color-muted); font-size: 0.95rem; }
 
-    /* Dish cards */
-    .dish { background: var(--color-white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
-    .dish-img { aspect-ratio: 4 / 3; background-color: var(--color-bg-alt); background-size: cover; background-position: center; }
-    .dish-body { padding: var(--space-4) var(--space-5) var(--space-5); }
-    .dish-body h3 { margin-bottom: var(--space-2); }
-    .dish-body p { color: var(--color-muted); margin: 0 0 var(--space-3); font-size: 0.95rem; }
-    .price { font-weight: 600; color: var(--color-primary); }
+    /* Dish Cards (Fixed Alignment & Hover) */
+    .dish { background: var(--color-white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid var(--color-line); }
+    .dish:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .dish-img-wrap { overflow: hidden; position: relative; aspect-ratio: 4 / 3; }
+    .dish-img { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.5s ease; }
+    .dish:hover .dish-img { transform: scale(1.05); }
+    .dish-body { padding: var(--space-5); display: flex; flex-direction: column; flex-grow: 1; }
+    .dish-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-2); gap: var(--space-3); }
+    .dish-header h3 { margin: 0; font-size: 1.15rem; }
+    .dish-body p { color: var(--color-muted); margin: 0 0 var(--space-4); font-size: 0.95rem; flex-grow: 1; }
+    .price { font-weight: 600; color: var(--color-primary); font-size: 1.1rem; white-space: nowrap; }
 
-    /* Hours & location */
-    .two-col { display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
-    @media (min-width: 768px) { .two-col { grid-template-columns: 1fr 1fr; } }
+    /* Hours & Location */
+    .two-col { display: grid; gap: var(--space-6); grid-template-columns: 1fr; background: var(--color-white); padding: var(--space-6); border-radius: var(--radius-lg); border: 1px solid var(--color-line); box-shadow: var(--shadow-sm); }
+    @media (min-width: 768px) { .two-col { grid-template-columns: 1fr 1fr; gap: var(--space-8); padding: var(--space-8); } }
     .hours { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--color-line); }
-    .hours li { display: flex; justify-content: space-between; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-line); }
-    .location-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-4); }
+    .hours li { display: flex; justify-content: space-between; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-line); font-size: 1.05rem; }
+    .location-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); }
 
     /* Footer */
-    .footer { background: #1c1a17; color: #efe7dc; padding: var(--space-7) 0 var(--space-5); margin-top: var(--space-8); }
+    .footer { background: #151412; color: #efe7dc; padding: var(--space-8) 0 var(--space-5); }
     .footer-inner { display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
-    @media (min-width: 768px) { .footer-inner { grid-template-columns: 2fr 1fr 1fr 1fr; } }
-    .footer .brand { color: #fff; }
-    .footer h4 { font-family: var(--font-body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-3); opacity: 0.7; }
-    .footer a { display: block; margin-bottom: var(--space-2); opacity: 0.9; }
-    .footer a:hover { opacity: 1; text-decoration: underline; }
-    .footer-bottom { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); font-size: 0.85rem; opacity: 0.85; }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-8); } }
+    .footer .brand { color: #fff; margin-bottom: var(--space-2); display: inline-block; }
+    .footer h4 { font-family: var(--font-body); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-4); color: #fff; opacity: 0.9; }
+    .footer a { display: block; margin-bottom: var(--space-3); opacity: 0.7; transition: opacity 0.2s; font-size: 0.95rem; }
+    .footer a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    .footer-bottom { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); font-size: 0.85rem; opacity: 0.6; }
     .footer .muted { color: #b9b0a3; }
 
-    /* Floating order button */
-    .order-float { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: var(--color-primary); color: var(--color-white); padding: 0.9rem 1.4rem; border-radius: 999px; font-weight: 600; box-shadow: var(--shadow-lg); transition: background .15s ease, transform .15s ease; }
-    .order-float:hover { background: var(--color-primary-dark); transform: translateY(-2px); }
-    @media (min-width: 768px) { .order-float { display: none; } }
+    /* Floating Mobile Button */
+    .order-float { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: var(--color-primary); color: var(--color-white); padding: 0.9rem 1.6rem; border-radius: 999px; font-weight: 600; box-shadow: 0 10px 25px rgba(180, 71, 45, 0.4); transition: transform 0.2s; display: flex; align-items: center; justify-content: center; }
+    .order-float:hover { transform: translateY(-2px); }
+    @media (min-width: 900px) { .order-float { display: none; } }
   </style>
 </head>
 <body>
@@ -147,16 +180,15 @@
   <!-- NAVBAR -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">BrandInn</a>
+      <a href="/website-templates/food-and-beverage/index.html" class="brand">BrandInn</a>
       <nav class="nav-links" id="navLinks">
-        <!-- LOCALIZE: Update links to your actual pages -->
-        <a href="menu.html">Menu</a>
+        <a href="/website-templates/food-and-beverage/menu.html">Menu</a>
         <a href="#">Reservations</a>
         <a href="#">About</a>
         <a href="#">Gallery</a>
         <a href="#">Contact</a>
       </nav>
-      <a href="#" class="btn btn-primary nav-cta">Reserve</a>
+      <a href="#" class="btn btn-primary nav-cta">Reserve a Table</a>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -165,23 +197,24 @@
 
   <!-- HERO -->
   <section class="hero">
-    <!-- Note: Using Unsplash placeholder for immediate GitHub preview -->
     <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=2000&auto=format&fit=crop')"></div>
     <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <p class="eyebrow">Seasonal · Local · Honest</p>
-      <h1>Good food,<br>warm rooms,<br>no fuss.</h1>
-      <p class="hero-sub">Seasonal plates and a short wine list. Walk in, or book ahead.</p>
-      <div class="hero-ctas">
-        <!-- LOCALIZE: swap href to tel: / wa.me / delivery link -->
-        <a href="menu.html" class="btn btn-primary">Order / View Menu</a>
-        <a href="#" class="btn btn-ghost">Reserve a Table</a>
+    
+    <div class="container">
+      <div class="hero-content">
+        <p class="eyebrow">Seasonal · Local · Honest</p>
+        <h1>Good food,<br>warm rooms,<br>no fuss.</h1>
+        <p class="hero-sub">Seasonal plates and a short wine list. Walk in, or book ahead for a taste of what the neighborhood is raving about.</p>
+        <div class="hero-ctas">
+          <a href="/website-templates/food-and-beverage/menu.html" class="btn btn-primary">View Menu</a>
+          <a href="#" class="btn btn-ghost">Reserve a Table</a>
+        </div>
+        <ul class="hero-meta">
+          <li>Open today · 12:00–22:00</li>
+          <li><a href="tel:+10000000000">+1 (000) 000-0000</a></li>
+          <li><a href="#">Find us</a></li>
+        </ul>
       </div>
-      <ul class="hero-meta">
-        <li>Open today · 12:00–22:00</li>
-        <li><a href="tel:+10000000000">+1 (000) 000-0000</a></li>
-        <li><a href="#">Find us</a></li>
-      </ul>
     </div>
   </section>
 
@@ -189,21 +222,21 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Why BrandInn</h2>
+        <h2>The BrandInn Experience</h2>
         <p>Three things we never compromise on.</p>
       </div>
       <div class="grid-3">
         <article class="card">
           <h3>Seasonal menu</h3>
-          <p>We rewrite the menu four times a year around what's actually good that week.</p>
+          <p>We rewrite the menu four times a year around what's actually good that week, sourced from local farms.</p>
         </article>
         <article class="card">
           <h3>Direct booking</h3>
-          <p>Book straight with us — no platform fees, no middleman, no surprises.</p>
+          <p>Book straight with us. No platform fees, no middleman, and no surprises when you arrive.</p>
         </article>
         <article class="card">
           <h3>Walk-ins welcome</h3>
-          <p>Half the room is always kept for walk-ins. Come as you are.</p>
+          <p>Half the room is always kept for walk-ins. Come as you are, whenever you're hungry.</p>
         </article>
       </div>
     </div>
@@ -218,53 +251,67 @@
       </div>
       <div class="grid-3">
         <article class="dish">
-          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1544025162-8111831f0558?q=80&w=800&auto=format&fit=crop')"></div>
+          <div class="dish-img-wrap">
+            <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1544025162-8111831f0558?q=80&w=800&auto=format&fit=crop')"></div>
+          </div>
           <div class="dish-body">
-            <h3>Charred Octopus</h3>
+            <div class="dish-header">
+              <h3>Charred Octopus</h3>
+              <span class="price" data-currency="$">24</span>
+            </div>
             <p>Smoked paprika, confit potato, lemon aioli.</p>
-            <span class="price" data-currency="$">24</span>
           </div>
         </article>
         <article class="dish">
-          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=800&auto=format&fit=crop')"></div>
+          <div class="dish-img-wrap">
+            <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=800&auto=format&fit=crop')"></div>
+          </div>
           <div class="dish-body">
-            <h3>Wild Mushroom Pasta</h3>
+            <div class="dish-header">
+              <h3>Wild Mushroom Pasta</h3>
+              <span class="price" data-currency="$">19</span>
+            </div>
             <p>Hand-rolled tagliatelle, thyme, aged parmesan.</p>
-            <span class="price" data-currency="$">19</span>
           </div>
         </article>
         <article class="dish">
-          <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=800&auto=format&fit=crop')"></div>
+          <div class="dish-img-wrap">
+            <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=800&auto=format&fit=crop')"></div>
+          </div>
           <div class="dish-body">
-            <h3>Dry-Aged Ribeye</h3>
+            <div class="dish-header">
+              <h3>Dry-Aged Ribeye</h3>
+              <span class="price" data-currency="$">38</span>
+            </div>
             <p>Confit garlic butter, watercress, triple-cooked chips.</p>
-            <span class="price" data-currency="$">38</span>
           </div>
         </article>
       </div>
       <div class="center mt-6">
-        <a href="menu.html" class="btn btn-primary">See Full Menu</a>
+        <a href="/website-templates/food-and-beverage/menu.html" class="btn btn-primary">See Full Menu</a>
       </div>
     </div>
   </section>
 
   <!-- HOURS & LOCATION -->
   <section class="section">
-    <div class="container two-col">
-      <div>
-        <h2>Hours</h2>
-        <ul class="hours">
-          <li><span>Mon – Thu</span><span>12:00 – 22:00</span></li>
-          <li><span>Fri – Sat</span><span>12:00 – 23:30</span></li>
-          <li><span>Sunday</span><span>12:00 – 21:00</span></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Find us</h2>
-        <p class="muted">12 Sample Street, City Center</p>
-        <div class="location-actions">
-          <a href="tel:+10000000000" class="btn btn-primary">Call</a>
-          <a href="https://maps.google.com/?q=12+Sample+Street" target="_blank" rel="noopener" class="btn btn-ghost">Directions</a>
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <h2>Hours</h2>
+          <ul class="hours">
+            <li><span>Mon – Thu</span><span>12:00 – 22:00</span></li>
+            <li><span>Fri – Sat</span><span>12:00 – 23:30</span></li>
+            <li><span>Sunday</span><span>12:00 – 21:00</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Find us</h2>
+          <p class="muted" style="font-size: 1.1rem;">12 Sample Street,<br>City Center, Nairobi</p>
+          <div class="location-actions">
+            <a href="tel:+10000000000" class="btn btn-primary">Call Us</a>
+            <a href="https://maps.google.com/?q=12+Sample+Street" target="_blank" rel="noopener" class="btn btn-ghost">Get Directions</a>
+          </div>
         </div>
       </div>
     </div>
@@ -272,42 +319,42 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <a href="index.html" class="brand">BrandInn</a>
-        <p class="muted small">Seasonal plates, warm rooms, no fuss.</p>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a href="/website-templates/food-and-beverage/index.html" class="brand">BrandInn</a>
+          <p class="muted small" style="margin-top: var(--space-3); max-width: 250px;">Seasonal plates, warm rooms, no fuss. Join us for lunch or dinner.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="/website-templates/food-and-beverage/menu.html">Menu</a>
+          <a href="#">Reservations</a>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="tel:+10000000000">+1 (000) 000-0000</a>
+          <a href="mailto:hello@brandinn.example">hello@brandinn.example</a>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" target="_blank" rel="noopener">Facebook</a>
+        </div>
       </div>
-      <div>
-        <h4>Explore</h4>
-        <a href="menu.html">Menu</a>
-        <a href="#">Reservations</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> BrandInn. All rights reserved.</span>
+        <span class="muted">License #000-000-000</span>
       </div>
-      <div>
-        <h4>Contact</h4>
-        <a href="tel:+10000000000">+1 (000) 000-0000</a>
-        <a href="mailto:hello@brandinn.example">hello@brandinn.example</a>
-      </div>
-      <div>
-        <h4>Follow</h4>
-        <a href="#" target="_blank" rel="noopener">Instagram</a>
-        <a href="#" target="_blank" rel="noopener">Facebook</a>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> BrandInn</span>
-      <!-- LOCALIZE: swap for local license / permit / registration number -->
-      <span class="muted small">License #000-000-000</span>
     </div>
   </footer>
 
-  <!-- FLOATING ORDER BUTTON -->
-  <!-- LOCALIZE: href to wa.me / tel: / delivery link -->
-  <a href="menu.html" class="order-float" aria-label="Order now">Order</a>
+  <!-- FLOATING MOBILE ORDER BUTTON -->
+  <a href="/website-templates/food-and-beverage/menu.html" class="order-float">View Menu</a>
 
   <!-- ==================================================
-       INLINE JS (Self-contained)
+       INLINE JS
        ================================================== -->
   <script>
     (function () {
@@ -333,21 +380,16 @@
       const year = document.getElementById('year');
       if (year) year.textContent = new Date().getFullYear();
 
-      // Currency formatter
-      // LOCALIZE: call this function inside a <script> tag on the page if you want KSh, £, etc.
-      // Example: window.setCurrency('KSh ', 'en-KE');
-      window.setCurrency = function (symbol, locale) {
-        document.querySelectorAll('.price').forEach(el => {
-          const raw = el.textContent.replace(/[^0-9.]/g, '');
-          const n = Number(raw);
-          if (!isNaN(n)) {
-            el.textContent = symbol + n.toLocaleString(locale || undefined, {
-              minimumFractionDigits: 0,
-              maximumFractionDigits: 2
-            });
-          }
-        });
-      };
+      // Currency formatter (Uncomment to test KSh)
+      /*
+      document.querySelectorAll('.price').forEach(el => {
+        const raw = el.textContent.replace(/[^0-9.]/g, '');
+        const n = Number(raw);
+        if (!isNaN(n)) {
+          el.textContent = 'KSh ' + n.toLocaleString('en-KE', { minimumFractionDigits: 0 });
+        }
+      });
+      */
     })();
   </script>
 </body>
