@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — BrandInn</title>
+  <meta name="description" content="BrandInn menu — seasonal plates, small plates, drinks.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ==================================================
+       INLINE CSS (Identical to index.html to ensure consistency)
+       ================================================== -->
+  <style>
+    :root {
+      /* LOCALIZE: Brand colors */
+      --color-primary: #b4472d;
+      --color-primary-dark: #8f351f;
+      --color-bg: #fbf7f1;
+      --color-bg-alt: #f3ece2;
+      --color-text: #1c1a17;
+      --color-muted: #6b645c;
+      --color-line: #e3d8c9;
+      --color-white: #ffffff;
+
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+      --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem;
+
+      --radius: 10px; --radius-lg: 16px;
+      --shadow: 0 6px 24px rgba(28, 26, 23, 0.08);
+      --shadow-lg: 0 12px 40px rgba(28, 26, 23, 0.14);
+      --container: 1160px; --nav-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 var(--space-3); }
+    h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0 0 var(--space-4); }
+    .muted { color: var(--color-muted); }
+    .small { font-size: 0.875rem; }
+    .center { text-align: center; }
+    .mt-6 { margin-top: var(--space-6); }
+
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--space-4); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--color-primary); color: var(--color-white); }
+    .btn-primary:hover { background: var(--color-primary-dark); }
+    .btn-ghost { background: transparent; border-color: currentColor; color: var(--color-text); }
+    .btn-ghost:hover { background: var(--color-text); color: var(--color-bg); }
+
+    /* Navbar */
+    .navbar { position: sticky; top: 0; z-index: 50; background: rgba(251, 247, 241, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-line); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); gap: var(--space-4); }
+    .brand { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+    .nav-links { display: none; gap: var(--space-5); }
+    .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--color-text); opacity: 0.8; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; }
+    .nav-cta { display: none; }
+    .hamburger { background: none; border: 0; display: flex; flex-direction: column; gap: 5px; padding: 8px; cursor: pointer; }
+    .hamburger span { width: 22px; height: 2px; background: var(--color-text); transition: transform .2s ease, opacity .2s ease; }
+    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: var(--nav-h); left: 0; right: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-line); padding: var(--space-4) var(--space-5) var(--space-5); gap: var(--space-3); }
+    @media (min-width: 768px) { .nav-links { display: flex; } .nav-cta { display: inline-flex; } .hamburger { display: none; } }
+
+    /* Sections */
+    .section { padding: var(--space-8) 0; }
+    
+    /* Page Header */
+    .page-header { padding: var(--space-7) 0 var(--space-5); border-bottom: 1px solid var(--color-line); }
+    .page-header h1 { margin-bottom: var(--space-2); }
+
+    /* Menu Tabs */
+    .menu-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); border-bottom: 1px solid var(--color-line); padding-bottom: var(--space-4); }
+    .menu-tab { background: transparent; border: 1px solid var(--color-line); padding: 0.5rem 1rem; border-radius: 999px; font-family: inherit; font-size: 0.9rem; font-weight: 500; color: var(--color-text); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+    .menu-tab:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .menu-tab.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-white); }
+
+    /* Menu Panels & Items */
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+    .menu-item { padding: var(--space-4) 0; border-bottom: 1px solid var(--color-line); }
+    .menu-item:last-child { border-bottom: 0; }
+    .menu-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-1); }
+    .menu-item-head h3 { margin: 0; font-size: 1.1rem; display: inline-flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+    .menu-item-head .price { white-space: nowrap; font-size: 1.05rem; }
+    .menu-item p { margin: 0; color: var(--color-muted); font-size: 0.95rem; }
+    .price { font-weight: 600; color: var(--color-primary); }
+
+    /* Chips */
+    .chip { display: inline-block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--color-bg-alt); color: var(--color-muted); vertical-align: middle; }
+    .chip-spicy { background: #fde5df; color: var(--color-primary); }
+
+    /* Footer */
+    .footer { background: #1c1a17; color: #efe7dc; padding: var(--space-7) 0 var(--space-5); margin-top: var(--space-8); }
+    .footer-inner { display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+    .footer .brand { color: #fff; }
+    .footer h4 { font-family: var(--font-body); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-3); opacity: 0.7; }
+    .footer a { display: block; margin-bottom: var(--space-2); opacity: 0.9; }
+    .footer a:hover { opacity: 1; text-decoration: underline; }
+    .footer-bottom { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); font-size: 0.85rem; opacity: 0.85; }
+    .footer .muted { color: #b9b0a3; }
+
+    /* Floating order button */
+    .order-float { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: var(--color-primary); color: var(--color-white); padding: 0.9rem 1.4rem; border-radius: 999px; font-weight: 600; box-shadow: var(--shadow-lg); transition: background .15s ease, transform .15s ease; }
+    .order-float:hover { background: var(--color-primary-dark); transform: translateY(-2px); }
+    @media (min-width: 768px) { .order-float { display: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">BrandInn</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="menu.html" class="active">Menu</a>
+        <a href="#">Reservations</a>
+        <a href="#">About</a>
+        <a href="#">Gallery</a>
+        <a href="#">Contact</a>
+      </nav>
+      <a href="#" class="btn btn-primary nav-cta">Reserve</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Menu</h1>
+      <p class="muted">Updated weekly. Dietary tags: <span class="chip">V</span> vegetarian, <span class="chip">VG</span> vegan, <span class="chip">GF</span> gluten-free, <span class="chip chip-spicy">Spicy</span></p>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section class="section">
+    <div class="container">
+
+      <!-- TABS -->
+      <div class="menu-tabs" id="menuTabs" role="tablist">
+        <button class="menu-tab active" data-cat="small" role="tab">Small plates</button>
+        <button class="menu-tab" data-cat="mains" role="tab">Mains</button>
+        <button class="menu-tab" data-cat="desserts" role="tab">Desserts</button>
+        <button class="menu-tab" data-cat="drinks" role="tab">Drinks</button>
+      </div>
+
+      <!-- SMALL PLATES -->
+      <div class="menu-panel active" data-cat="small">
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Charred Octopus <span class="chip">GF</span></h3>
+            <span class="price" data-currency="$">16</span>
+          </div>
+          <p>Smoked paprika, confit potato, lemon aioli.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Burrata & Heirloom Tomato <span class="chip">V</span><span class="chip">GF</span></h3>
+            <span class="price" data-currency="$">14</span>
+          </div>
+          <p>Basil oil, aged balsamic, sourdough on the side.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Spicy Lamb Skewers <span class="chip chip-spicy">Spicy</span><span class="chip">GF</span></h3>
+            <span class="price" data-currency="$">15</span>
+          </div>
+          <p>Harissa, mint yogurt, pickled onion.</p>
+        </article>
+      </div>
+
+      <!-- MAINS -->
+      <div class="menu-panel" data-cat="mains">
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Wild Mushroom Pasta <span class="chip">V</span></h3>
+            <span class="price" data-currency="$">19</span>
+          </div>
+          <p>Hand-rolled tagliatelle, thyme, aged parmesan.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Dry-Aged Ribeye <span class="chip">GF</span></h3>
+            <span class="price" data-currency="$">38</span>
+          </div>
+          <p>Confit garlic butter, watercress, triple-cooked chips.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Roasted Cauliflower Steak <span class="chip">VG</span><span class="chip">GF</span></h3>
+            <span class="price" data-currency="$">17</span>
+          </div>
+          <p>Tahini, pomegranate, toasted almonds.</p>
+        </article>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="menu-panel" data-cat="desserts">
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Dark Chocolate Tart <span class="chip">V</span></h3>
+            <span class="price" data-currency="$">9</span>
+          </div>
+          <p>Sea salt, crème fraîche.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Lemon & Olive Oil Cake <span class="chip">V</span></h3>
+            <span class="price" data-currency="$">8</span>
+          </div>
+          <p>Whipped mascarpone, candied lemon.</p>
+        </article>
+      </div>
+
+      <!-- DRINKS -->
+      <div class="menu-panel" data-cat="drinks">
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>House Red / White <span class="chip">VG</span><span class="chip">GF</span></h3>
+            <span class="price" data-currency="$">7</span>
+          </div>
+          <p>Glass. Ask for the bottle list.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Negroni <span class="chip">VG</span><span class="chip">GF</span></h3>
+            <span class="price" data-currency="$">12</span>
+          </div>
+          <p>Gin, Campari, sweet vermouth, orange.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-head">
+            <h3>Fresh Mint Tea <span class="chip">VG</span><span class="chip">GF</span></h3>
+            <span class="price" data-currency="$">4</span>
+          </div>
+          <p>Loose-leaf, honey on the side.</p>
+        </article>
+      </div>
+
+      <div class="center mt-6">
+        <a href="#" class="btn btn-primary">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="brand">BrandInn</a>
+        <p class="muted small">Seasonal plates, warm rooms, no fuss.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="menu.html">Menu</a>
+        <a href="#">Reservations</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+10000000000">+1 (000) 000-0000</a>
+        <a href="mailto:hello@brandinn.example">hello@brandinn.example</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> BrandInn</span>
+      <span class="muted small">License #000-000-000</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING ORDER BUTTON -->
+  <a href="#" class="order-float" aria-label="Reserve now">Reserve</a>
+
+  <!-- ==================================================
+       INLINE JS
+       ================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Mobile nav toggle
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+          const open = navLinks.classList.toggle('open');
+          hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        navLinks.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Menu Tab Switching Logic
+      const tabs = document.querySelectorAll('.menu-tab');
+      const panels = document.querySelectorAll('.menu-panel');
+      if (tabs.length && panels.length) {
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            const cat = tab.dataset.cat;
+            tabs.forEach(t => t.classList.toggle('active', t === tab));
+            panels.forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+          });
+        });
+      }
+
+      // Year in footer
+      const year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+
+      // Currency formatter
+      window.setCurrency = function (symbol, locale) {
+        document.querySelectorAll('.price').forEach(el => {
+          const raw = el.textContent.replace(/[^0-9.]/g, '');
+          const n = Number(raw);
+          if (!isNaN(n)) {
+            el.textContent = symbol + n.toLocaleString(locale || undefined, {
+              minimumFractionDigits: 0,
+              maximumFractionDigits: 2
+            });
+          }
+        });
+      };
+      
+      // Example: Uncomment the line below to test Kenyan Shillings immediately
+      // window.setCurrency('KSh ', 'en-KE');
+    })();
+  </script>
+</body>
+</html>
